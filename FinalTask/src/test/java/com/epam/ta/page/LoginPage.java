@@ -5,42 +5,34 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-public class LoginPage extends AbstractPage
-{
-	private final String PAGE_URL = "https://github.com/login";
+public class LoginPage extends AbstractPage {
 
-	@FindBy(id = "login_field")
-	private WebElement inputLogin;
+	private final String BASE_URL = "https://www.saucedemo.com/";
 
-	@FindBy(id = "password")
+	@FindBy(css = "#user-name")
+	private WebElement inputUsername;
+
+	@FindBy(css = "#password")
 	private WebElement inputPassword;
 
-	@FindBy(xpath = "//input[@value='Sign in']")
-	private WebElement buttonSubmit;
+	@FindBy(css = "#login-button")
+	private WebElement buttonLogin;
 
-
-
-	public LoginPage(WebDriver driver)
-	{
+	public LoginPage(WebDriver driver) {
 		super(driver);
 		PageFactory.initElements(this.driver, this);
 	}
 
 	@Override
-	public LoginPage openPage()
-	{
-		driver.navigate().to(PAGE_URL);
+	public LoginPage openPage() {
+		driver.navigate().to(BASE_URL);
 		return this;
 	}
 
-	public MainPage login(String username, String password)
-	{
-		inputLogin.sendKeys(username);
+	public InventoryPage login(String username, String password) {
+		inputUsername.sendKeys(username);
 		inputPassword.sendKeys(password);
-		buttonSubmit.click();
-		return new MainPage(driver);
+		buttonLogin.click();
+		return new InventoryPage(driver);
 	}
-
-
-
 }
