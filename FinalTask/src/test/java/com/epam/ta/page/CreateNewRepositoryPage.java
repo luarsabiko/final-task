@@ -1,5 +1,6 @@
 package com.epam.ta.page;
 
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -34,7 +35,7 @@ public class CreateNewRepositoryPage extends AbstractPage
 
 	public boolean isCurrentRepositoryEmpty()
 	{
-		WebElement labelEmptyRepoSetupOption = new WebDriverWait(driver, WAIT_TIMEOUT_SECONDS)
+		WebElement labelEmptyRepoSetupOption = new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS))
 				.until(ExpectedConditions.presenceOfElementLocated(labelEmptyRepoSetupOptionLocator));
 		return labelEmptyRepoSetupOption.isDisplayed();
 	}

@@ -1,5 +1,6 @@
 package com.epam.ta.page;
 
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -42,7 +43,7 @@ public class MainPage extends AbstractPage
 
 	public String getLoggedInUserName()
 	{
-		WebElement linkLoggedInUser = new WebDriverWait(driver, WAIT_TIMEOUT_SECONDS)
+		WebElement linkLoggedInUser = new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS))
 				.until(ExpectedConditions.presenceOfElementLocated(linkLoggedInUserLocator));
 		return linkLoggedInUser.getAttribute("content");
 	}
