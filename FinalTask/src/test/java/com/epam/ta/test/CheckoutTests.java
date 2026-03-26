@@ -2,6 +2,8 @@ package com.epam.ta.test;
 
 import com.epam.ta.page.CartPage;
 import com.epam.ta.page.LoginPage;
+import com.epam.ta.page.CheckoutOverviewPage;
+
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -24,7 +26,7 @@ public class CheckoutTests extends CommonConditions {
                 .addProductToCart(productName)
                 .goToCart();
 
-        assertThat(cartPage.isItemInCart(productName), is(true));
+        assertThat(cartPage.areItemsInCart(productName), is(true));
 
         String successMessage = cartPage
                 .proceedToCheckout()
@@ -34,4 +36,29 @@ public class CheckoutTests extends CommonConditions {
 
         assertThat(successMessage, is(equalTo("Thank you for your order!")));
     }
+
+    @Test
+    @Parameters({"productName", "productName2"})
+    public void userCanComparePricesOnMultipleItems (String productName, String productName2 ){
+        CartPage cartPage = new LoginPage(driver)
+                .openPage()
+                .login(USER_NAME, USER_PASSWORD)
+                .addProductToCart(productName)
+                .addProductToCart(productName2)
+                .goToCart();
+
+        assertThat(cartPage.areItemsInCart(productName, productName2), is(true));
+
+        CheckoutOverviewPage overviewPage = cartPage.proceedToCheckout()
+                .fillInfoAndContinue(FIRST_NAME, LAST_NAME, ZIP_CODE);
+
+        assertThat(overviewPage.getSubtotal(), is(equalTo(overviewPage.sumItemPrices())));
+
+        String successMessage = overviewPage.finishCheckout()
+                .getSuccessMessage();
+
+        assertThat(successMessage, is(equalTo("Thank you for your order!")));
+
+    }
+
 }

@@ -33,9 +33,20 @@ public class CartPage extends AbstractPage {
         return this;
     }
 
-    public boolean isItemInCart(String productName) {
-        return cartItemNames.stream()
-                .anyMatch(item -> item.getText().equalsIgnoreCase(productName));
+    public boolean areItemsInCart(String... productNames) {
+        for (String productName : productNames) {
+            boolean found = false;
+            for (WebElement item : cartItemNames) {
+                if (item.getText().equalsIgnoreCase(productName)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public CheckoutInfoPage proceedToCheckout() {
