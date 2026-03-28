@@ -8,6 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import com.epam.ta.util.StringUtils;
 
 public class InventoryPage extends AbstractPage {
 
@@ -33,8 +34,7 @@ public class InventoryPage extends AbstractPage {
     }
 
     public InventoryPage addProductToCart(String productName) {
-        String buttonId = "add-to-cart-" + productName.toLowerCase().replace(" ", "-");
-        driver.findElement(By.id(buttonId)).click();
+        driver.findElement(By.id(StringUtils.toButtonId(productName))).click();
         return this;
     }
 

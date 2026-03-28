@@ -5,6 +5,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+
+import com.epam.ta.model.CheckoutData;
+
 public class CheckoutInfoPage extends AbstractPage {
 
     private final String BASE_URL = "https://www.saucedemo.com/checkout-step-one.html";
@@ -31,11 +34,10 @@ public class CheckoutInfoPage extends AbstractPage {
         driver.navigate().to(BASE_URL);
         return this;
     }
-
-    public CheckoutOverviewPage fillInfoAndContinue(String firstName, String lastName, String zipCode) {
-        inputFirstName.sendKeys(firstName);
-        inputLastName.sendKeys(lastName);
-        inputZipCode.sendKeys(zipCode);
+    public CheckoutOverviewPage fillInfoAndContinue(CheckoutData checkoutData) {
+        inputFirstName.sendKeys(checkoutData.getFirstName());
+        inputLastName.sendKeys(checkoutData.getLastName());
+        inputZipCode.sendKeys(checkoutData.getZipCode());
         buttonContinue.click();
         return new CheckoutOverviewPage(driver);
     }
