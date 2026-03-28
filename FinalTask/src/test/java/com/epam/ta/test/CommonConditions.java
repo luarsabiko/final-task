@@ -10,9 +10,6 @@ import com.epam.ta.driver.DriverSingleton;
 public class CommonConditions {
 
     protected WebDriver driver;
-    protected static final String USER_NAME = "standard_user";
-    protected static final String USER_PASSWORD = "secret_sauce";
-
 
     @BeforeMethod()
     public void setUp() {

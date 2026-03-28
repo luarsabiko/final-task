@@ -5,6 +5,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import com.epam.ta.model.User;
+
 public class LoginPage extends AbstractPage {
 
 	private final String BASE_URL = "https://www.saucedemo.com/";
@@ -29,9 +31,9 @@ public class LoginPage extends AbstractPage {
 		return this;
 	}
 
-	public InventoryPage login(String username, String password) {
-		inputUsername.sendKeys(username);
-		inputPassword.sendKeys(password);
+	public InventoryPage login(User user) {
+		inputUsername.sendKeys(user.getUsername());
+		inputPassword.sendKeys(user.getPassword());
 		buttonLogin.click();
 		return new InventoryPage(driver);
 	}

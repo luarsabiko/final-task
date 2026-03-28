@@ -3,6 +3,9 @@ package com.epam.ta.test;
 import com.epam.ta.page.CartPage;
 import com.epam.ta.page.LoginPage;
 import com.epam.ta.page.CheckoutOverviewPage;
+import com.epam.ta.model.User;
+import com.epam.ta.service.UserCreator;
+
 
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
@@ -17,12 +20,14 @@ public class CheckoutTests extends CommonConditions {
     private static final String LAST_NAME = "Beridze";
     private static final String ZIP_CODE = "12345";
 
+    private final User user = UserCreator.withCredentialsFromProperty();
+
     @Test
     @Parameters("productName")
     public void userCanCompleteCheckout(String productName) {
         CartPage cartPage = new LoginPage(driver)
                 .openPage()
-                .login(USER_NAME, USER_PASSWORD)
+                .login(user)
                 .addProductToCart(productName)
                 .goToCart();
 
@@ -42,7 +47,7 @@ public class CheckoutTests extends CommonConditions {
     public void userCanComparePricesOnMultipleItems (String productName, String productName2 ){
         CartPage cartPage = new LoginPage(driver)
                 .openPage()
-                .login(USER_NAME, USER_PASSWORD)
+                .login(user)
                 .addProductToCart(productName)
                 .addProductToCart(productName2)
                 .goToCart();
