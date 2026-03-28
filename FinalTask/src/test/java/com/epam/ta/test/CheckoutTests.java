@@ -4,6 +4,7 @@ import com.epam.ta.page.CartPage;
 import com.epam.ta.page.LoginPage;
 import com.epam.ta.page.CheckoutOverviewPage;
 import com.epam.ta.model.User;
+import com.epam.ta.service.TestDataReader;
 import com.epam.ta.service.UserCreator;
 import com.epam.ta.service.CheckoutDataCreator;
 import com.epam.ta.model.CheckoutData;
@@ -28,6 +29,7 @@ public class CheckoutTests extends CommonConditions {
 
     private final User user = UserCreator.withCredentialsFromProperty();
     private final CheckoutData checkoutData = CheckoutDataCreator.withDataFromProperty();
+    private final String correctSuccessMessage = TestDataReader.getTestData("checkout.success.message");
 
     @Test
     @Parameters("productName")
@@ -45,7 +47,7 @@ public class CheckoutTests extends CommonConditions {
                 .finishCheckout()
                 .getSuccessMessage();
 
-        assertThat(successMessage, is(equalTo("Thank you for your order!")));
+        assertThat(successMessage, is(equalTo(correctSuccessMessage)));
     }
 
     @Test
@@ -66,7 +68,7 @@ public class CheckoutTests extends CommonConditions {
         String successMessage = overviewPage.finishCheckout()
                 .getSuccessMessage();
 
-        assertThat(successMessage, is(equalTo("Thank you for your order!")));
+        assertThat(successMessage, is(equalTo(correctSuccessMessage)));
     }
 
     @Step("Login as {user} and add products to cart")
